@@ -1,6 +1,6 @@
 <!-- // https://better-auth.com/docs/integrations/svelte-kit Code here, for testing auth only-->
 <script lang="ts">
-  import { authClient } from "#lib/client.js";
+  import { authClient } from "#lib/client.ts";
   const session = authClient.useSession();
 </script>
 
