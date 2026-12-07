@@ -1,4 +1,4 @@
-// https://svelte.dev/docs/kit/environment-variables
+// https://svelte.dev/docs/kit/environment-variables (chatgpt used for finding this page)
 import { defineEnvVars } from '@sveltejs/kit/env';
 export const variables = defineEnvVars({
   MONGODB_URI: {},
