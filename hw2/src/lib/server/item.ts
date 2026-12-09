@@ -28,6 +28,8 @@ export async function getItem(userId: string, id: string): Promise<WithId<Item> 
 }
 
 export async function listItems(filter: { userId: string; done?: boolean }): Promise<WithId<Item>[]> {
+  return items.find(filter).sort({ createdAt: -1 }).toArray();
+}
 export async function getItem(id: string): Promise<Item | null> {
   if (!ObjectId.isValid(id)) return null;
   return items.findOne({ _id: new ObjectId(id) });
