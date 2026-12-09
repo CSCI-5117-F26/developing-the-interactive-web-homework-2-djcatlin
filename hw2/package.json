@@ -26,6 +26,7 @@
 	},
 	"dependencies": {
 		"@better-auth/mongo-adapter": "^1.7.29",
+		"@sveltejs/adapter-vercel": "^7.0.5",
 		"@tailwindcss/typography": "^0.5.20",
 		"@tailwindcss/vite": "^4.3.5",
 		"@vercel/functions": "^3.12.1",
