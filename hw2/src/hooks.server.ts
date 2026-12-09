@@ -1,7 +1,10 @@
-// Some code from: https://better-auth.com/docs/integrations/svelte-kit
+// Some code from: https://better-auth.com/docs/integrations/svelte-kit, https://svelte.dev/docs/kit/auth
 import { auth } from "#lib/server/auth.ts";
+import { redirect } from '@sveltejs/kit';
 import { svelteKitHandler } from "better-auth/svelte-kit";
 import { building } from "$app/env";
+
+const PUBLIC_ROUTES = new Set(['/']);
 
 export async function handle({ event, resolve }) {
   // Fetch current session from Better Auth
@@ -13,6 +16,11 @@ export async function handle({ event, resolve }) {
   if (session) {
     event.locals.session = session.session;
     event.locals.user = session.user;
+  }
+
+  // Redirect private/non-auth routes when not authenticated
+  if (!event.locals.user && !PUBLIC_ROUTES.has(event.route.id ?? '') && !event.url.pathname.startsWith("/api/auth")) {
+    redirect(303, '/');
   }
 
   return svelteKitHandler({ event, resolve, auth, building });

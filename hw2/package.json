@@ -26,8 +26,11 @@
 	},
 	"dependencies": {
 		"@better-auth/mongo-adapter": "^1.7.29",
+		"@tailwindcss/typography": "^0.5.20",
+		"@tailwindcss/vite": "^4.3.5",
 		"@vercel/functions": "^3.12.1",
 		"better-auth": "^1.7.29",
-		"mongodb": "^7.10.0"
+		"mongodb": "^7.10.0",
+		"tailwindcss": "^4.3.5"
 	}
 }
