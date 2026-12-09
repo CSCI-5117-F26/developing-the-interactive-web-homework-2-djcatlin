@@ -1,6 +1,4 @@
 import { ObjectId, type WithId } from "mongodb";
-
-import { ObjectId } from "mongodb";
 import { db } from "./mongo";
 
 export interface Item {
