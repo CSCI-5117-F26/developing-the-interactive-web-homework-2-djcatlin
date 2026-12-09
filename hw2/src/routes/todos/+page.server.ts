@@ -1,5 +1,5 @@
 import { fail } from '@sveltejs/kit';
-import { listItems, createItem, editItem } from '#lib/server/item';
+import { listItems, createItem, editItem } from '#lib/server/db';
 import type { PageServerLoad } from './$types';
 import type { Actions } from './$types';
 
