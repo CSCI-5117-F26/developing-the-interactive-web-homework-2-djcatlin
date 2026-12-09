@@ -1,3 +1,5 @@
+import { ObjectId, type WithId } from "mongodb";
+
 import { ObjectId } from "mongodb";
 import { db } from "./mongo";
 
@@ -20,6 +22,12 @@ export async function createItem(userId: string, text: string): Promise<string> 
   return result.insertedId.toString();
 }
 
+export async function getItem(userId: string, id: string): Promise<WithId<Item> | null> {
+  if (!ObjectId.isValid(id)) return null;
+  return items.findOne({ _id: new ObjectId(id), userId });
+}
+
+export async function listItems(filter: { userId: string; done?: boolean }): Promise<WithId<Item>[]> {
 export async function getItem(id: string): Promise<Item | null> {
   if (!ObjectId.isValid(id)) return null;
   return items.findOne({ _id: new ObjectId(id) });
