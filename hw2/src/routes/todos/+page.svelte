@@ -44,9 +44,9 @@
           />
         </form>
 
-        <p class="flex-1">
+        <a href="todo/{item._id}" class="flex-1 hover:underline">
           {item.text}
-        </p>
+        </a>
       </li>
     {/each}
   </ul>
