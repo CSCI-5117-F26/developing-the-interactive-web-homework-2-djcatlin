@@ -35,10 +35,6 @@ export async function getItem(id: string): Promise<Item | null> {
   return items.findOne({ _id: new ObjectId(id) });
 }
 
-export async function listItems(filter: { userId: string; done?: boolean }): Promise<Item[]> {
-  return items.find(filter).sort({ createdAt: -1 }).toArray();
-}
-
 export async function editItem(userId: string, id: string, updates: { done?: boolean, text?: string }): Promise<boolean> {
   if (!ObjectId.isValid(id)) return false;
   if (Object.keys(updates).length === 0) return false;
