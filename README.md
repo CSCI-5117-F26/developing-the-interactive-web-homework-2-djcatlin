@@ -7,16 +7,16 @@ Please fill out all of the following sections to help us grade your submission:
 
 ## Student (to be completed individually)
 
-* First Last, x500@umn.edu
+* Dean Catlin, catli045
 
 ## Link to Site
 
-<https://TODO.com/>
+<https://hw2-theta.vercel.app/>
 
 ## Challenge Task
 
-* I started the challenge task: [yes/no]
-* I completed the challenge task: [yes/no]
+* I started the challenge task: [no]
+* I completed the challenge task: [no]
 
 
 ## Any Extra Notes?
